@@ -7,7 +7,7 @@
 .app-container {
   display: flex;                 
   height: 100vh;                
-  background-color: aquamarine;  
+  background-color: rgb(238, 175, 215);  
 }
 
 .tool-bar {
@@ -29,4 +29,17 @@
   justify-content: center;
   cursor: pointer;
   border: 1px solid black;
+  overflow: hidden; 
 }
+
+.note {
+  width: 100px;
+  height: 100px;
+  background-color: yellow;
+  border: 1px solid black;
+}
+
+.note.square { border-radius: 0; }
+.note.circle { border-radius: 50%; }
+.note.rectangle { width: 150px; height: 80px; }
+
