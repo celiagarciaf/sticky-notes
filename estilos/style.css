@@ -4,10 +4,12 @@
   box-sizing: border-box;
 }
 
-.app-container {
+.workspace {
+  position: relative;
   display: flex;                 
   height: 100vh;                
-  background-color: rgb(238, 175, 215);  
+  background-color: rgb(255, 210, 210);  
+  align-items: flex-end; 
 }
 
 .tool-bar {
@@ -15,31 +17,80 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: white;
-  width: 40px;
+  justify-content: flex-start; 
+  background-color: #fff;
+  width: 60px; 
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: relative;
   height: auto;
-  align-self: flex-end;
 }
 
-.tool-bar div {
+.tool-bar > div:not(.color-list) {
   width: 40px;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  border: 1px solid black;
-  overflow: hidden; 
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f0f0f0;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+
+.tool-bar > div:not(.color-list):hover {
+  background-color: #e0e0e0;
 }
 
 .note {
-  width: 100px;
-  height: 100px;
-  background-color: yellow;
-  border: 1px solid black;
+  width: 120px;
+  height: 120px;
+  background-color: rgb(177, 255, 175);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  position: absolute;
+  padding: 10px;
+  overflow: auto;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
-.note.square { border-radius: 0; }
-.note.circle { border-radius: 50%; }
+.note.square { border-radius: 4px; }
+.note.circle { 
+  border-radius: 50%;
+  padding: 35px; 
+}
 .note.rectangle { width: 150px; height: 80px; }
+
+.color-list {
+  position: absolute;
+  left: 100%;        
+  bottom: 0;         
+  background-color: #fff;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  display: none;     
+  flex-direction: column;
+  padding: 8px;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 100;
+  margin-left: 5px;
+}
+
+.color-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
 

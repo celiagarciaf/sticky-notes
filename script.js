@@ -1,21 +1,41 @@
-let shapes = document.querySelectorAll('.tool-bar div');
+let shapes = document.querySelectorAll('.tool-bar > div[data-note]');
 let workspace = document.querySelector('.workspace'); 
+let colorList = document.querySelector('.color-list');
+let btnColors = document.getElementById('btn-colors');
+let swatches = document.querySelectorAll('.color-swatch');
+let clear = document.querySelector('.clear');
 
-shapes.forEach(shape => {
-  shape.addEventListener('click', () => {
-    let type = shape.dataset.note; 
-    createNote(type);
+colorList.style.display = "none";
+
+shapes.forEach(btn => {
+  btn.addEventListener('click', () => {
+    let type = btn.dataset.note;
+    if(type) {
+      createNote(type);
+    }
+  });
+});
+
+btnColors.addEventListener('click', () => {
+  colorList.style.display = colorList.style.display === "none" ? "flex" : "none";
+});
+
+swatches.forEach(swatch => {
+  swatch.addEventListener('click', () => {
+    let color = swatch.style.backgroundColor;
+    document.querySelectorAll('.note').forEach(note => note.style.backgroundColor = color);
   });
 });
 
 function createNote(type) {
-    let note = document.createElement("div");
-    note.classList.add("note", type);
-    note.contentEditable = true;
-    note.style.position = "absolute";
-    note.style.top = "100px";
-    note.style.left ="100px";
-
-    workspace.appendChild(note);
+  let note = document.createElement('div');
+  note.classList.add('note', type);
+  note.contentEditable = true;
+  note.style.top = Math.floor(Math.random() * 300 + 50) + 'px';
+  note.style.left = Math.floor(Math.random() * 300 + 50) + 'px';
+  workspace.appendChild(note);
 }
 
+clear.addEventListener('click', () => {
+  document.querySelectorAll('.note').forEach(note => note.remove());
+})
