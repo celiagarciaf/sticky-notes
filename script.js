@@ -59,11 +59,14 @@ function createNote(type) {
     noteOptions.style.display = "none";
   });
 
-  noteOptions.addEventListener('click', (e) => {
-    e.stopPropagation(); 
+noteOptions.addEventListener('click', (e) => {
+  e.stopPropagation(); 
 
-    if (note.querySelector('.note-menu')) return;
+  let existingMenu = note.querySelector('.note-menu');
 
+  if (existingMenu) {
+    existingMenu.remove();
+  } else {
     let menu = document.createElement('div');
     menu.classList.add('note-menu');
     menu.style.position = 'absolute';
@@ -82,19 +85,21 @@ function createNote(type) {
     colorEdit.classList.add('color-edit');
     colorEdit.textContent = "🎨";
     colorEdit.style.cursor = 'pointer';
-   
+    colorEdit.addEventListener('click', () => {
+      alert('Aquí luego pondremos el selector de color');
+    });
 
     let deleteNoteBtn = document.createElement('div');
     deleteNoteBtn.classList.add('delete-note');
     deleteNoteBtn.textContent = "🗑️";
     deleteNoteBtn.style.cursor = 'pointer';
     deleteNoteBtn.addEventListener('click', () => {
-      note.remove(); 
+      note.remove();
     });
 
     menu.appendChild(colorEdit);
     menu.appendChild(deleteNoteBtn);
-
     note.appendChild(menu);
-  });
+  }
+});
 }
