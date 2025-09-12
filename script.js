@@ -30,7 +30,10 @@ btnColors.addEventListener('click', () => {
 });
 
 clear.addEventListener('click', () => {
-  document.querySelectorAll('.note').forEach(note => note.remove());
+  let confirm = window.confirm("¿Estás seguro de que quieres eliminar todas las notas del tablero?");
+  if(confirm) {
+    document.querySelectorAll('.note').forEach(note => note.remove());
+  }
 });
 
 function createNote(type) {
