@@ -86,9 +86,19 @@ noteOptions.addEventListener('click', (e) => {
     colorEdit.textContent = "🎨";
     colorEdit.style.cursor = 'pointer';
     colorEdit.addEventListener('click', () => {
-      alert('Aquí luego pondremos el selector de color');
-    });
+    e.stopPropagation(); 
+    colorList.style.display = colorList.style.display === "none" ? "flex" : "none";
 
+    swatches.forEach(swatch => {
+    swatch.onclick = null;
+    swatch.addEventListener('click', () => {
+      let color = swatch.style.backgroundColor;
+      note.style.backgroundColor = color; 
+      colorList.style.display = "none";    
+      let closingMenu = note.querySelector('.note-menu');
+    if (closingMenu) closingMenu.remove();    });
+  });
+});
     let deleteNoteBtn = document.createElement('div');
     deleteNoteBtn.classList.add('delete-note');
     deleteNoteBtn.textContent = "🗑️";
