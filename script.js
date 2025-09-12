@@ -1,4 +1,3 @@
-
 let shapes = document.querySelectorAll('.tool-bar > div[data-note]');
 let workspace = document.querySelector('.workspace'); 
 let colorList = document.querySelector('.color-list');
@@ -19,12 +18,15 @@ shapes.forEach(btn => {
 
 btnColors.addEventListener('click', () => {
   colorList.style.display = colorList.style.display === "none" ? "flex" : "none";
-});
 
-swatches.forEach(swatch => {
-  swatch.addEventListener('click', () => {
-    let color = swatch.style.backgroundColor;
-    document.querySelectorAll('.note').forEach(note => note.style.backgroundColor = color);
+  swatches.forEach(swatch => {
+    swatch.onclick = () => {
+      let color = swatch.style.backgroundColor;
+      document.querySelectorAll('.note').forEach(note => {
+        note.style.backgroundColor = color;
+      });
+      colorList.style.display = "none";
+    };
   });
 });
 
@@ -59,14 +61,15 @@ function createNote(type) {
     noteOptions.style.display = "none";
   });
 
-noteOptions.addEventListener('click', (e) => {
-  e.stopPropagation(); 
+  noteOptions.addEventListener('click', (e) => {
+    e.stopPropagation(); 
 
-  let existingMenu = note.querySelector('.note-menu');
+    let existingMenu = note.querySelector('.note-menu');
+    if (existingMenu) {
+      existingMenu.remove();
+      return;
+    }
 
-  if (existingMenu) {
-    existingMenu.remove();
-  } else {
     let menu = document.createElement('div');
     menu.classList.add('note-menu');
     menu.style.position = 'absolute';
@@ -85,20 +88,21 @@ noteOptions.addEventListener('click', (e) => {
     colorEdit.classList.add('color-edit');
     colorEdit.textContent = "🎨";
     colorEdit.style.cursor = 'pointer';
-    colorEdit.addEventListener('click', () => {
-    e.stopPropagation(); 
-    colorList.style.display = colorList.style.display === "none" ? "flex" : "none";
+    colorEdit.addEventListener('click', (e) => {
+      e.stopPropagation(); 
+      colorList.style.display = "flex";
 
-    swatches.forEach(swatch => {
-    swatch.onclick = null;
-    swatch.addEventListener('click', () => {
-      let color = swatch.style.backgroundColor;
-      note.style.backgroundColor = color; 
-      colorList.style.display = "none";    
-      let closingMenu = note.querySelector('.note-menu');
-    if (closingMenu) closingMenu.remove();    });
-  });
-});
+      swatches.forEach(swatch => {
+        swatch.onclick = () => {
+          let color = swatch.style.backgroundColor;
+          note.style.backgroundColor = color;
+          colorList.style.display = "none";    
+          let closingMenu = note.querySelector('.note-menu');
+          if (closingMenu) closingMenu.remove();
+        };
+      });
+    });
+
     let deleteNoteBtn = document.createElement('div');
     deleteNoteBtn.classList.add('delete-note');
     deleteNoteBtn.textContent = "🗑️";
@@ -110,6 +114,6 @@ noteOptions.addEventListener('click', (e) => {
     menu.appendChild(colorEdit);
     menu.appendChild(deleteNoteBtn);
     note.appendChild(menu);
-  }
-});
+  });
 }
+
