@@ -1,3 +1,4 @@
+
 let shapes = document.querySelectorAll('.tool-bar > div[data-note]');
 let workspace = document.querySelector('.workspace'); 
 let colorList = document.querySelector('.color-list');
@@ -27,13 +28,18 @@ swatches.forEach(swatch => {
   });
 });
 
-  function createNote(type) {
+clear.addEventListener('click', () => {
+  document.querySelectorAll('.note').forEach(note => note.remove());
+});
+
+function createNote(type) {
   let note = document.createElement('div');
   note.classList.add('note', type);
 
   let noteOptions = document.createElement('div');
   noteOptions.classList.add('note-options');
-  noteOptions.innerHTML = '···';
+  noteOptions.textContent = '···';
+  noteOptions.style.display = "none"; 
   note.appendChild(noteOptions);
 
   let noteContent = document.createElement('div');
@@ -45,11 +51,50 @@ swatches.forEach(swatch => {
   note.style.left = Math.floor(Math.random() * 300 + 50) + 'px';
 
   workspace.appendChild(note);
-    note.addEventListener('mouseenter', () => {
-      noteOptions.style.display = "flex"; 
+
+  note.addEventListener('mouseenter', () => {
+    noteOptions.style.display = "flex";
+  });
+  note.addEventListener('mouseleave', () => {
+    noteOptions.style.display = "none";
+  });
+
+  noteOptions.addEventListener('click', (e) => {
+    e.stopPropagation(); 
+
+    if (note.querySelector('.note-menu')) return;
+
+    let menu = document.createElement('div');
+    menu.classList.add('note-menu');
+    menu.style.position = 'absolute';
+    menu.style.top = '30px';
+    menu.style.right = '0';
+    menu.style.background = '#fff';
+    menu.style.border = '1px solid #ccc';
+    menu.style.borderRadius = '4px';
+    menu.style.boxShadow = '0 2px 6px rgba(0,0,0,0.2)';
+    menu.style.display = 'flex';
+    menu.style.gap = '5px';
+    menu.style.padding = '5px';
+    menu.style.zIndex = '50';
+
+    let colorEdit = document.createElement('div');
+    colorEdit.classList.add('color-edit');
+    colorEdit.textContent = "🎨";
+    colorEdit.style.cursor = 'pointer';
+   
+
+    let deleteNoteBtn = document.createElement('div');
+    deleteNoteBtn.classList.add('delete-note');
+    deleteNoteBtn.textContent = "🗑️";
+    deleteNoteBtn.style.cursor = 'pointer';
+    deleteNoteBtn.addEventListener('click', () => {
+      note.remove(); 
     });
 
-    note.addEventListener('mouseleave', () => {
-      noteOptions.style.display = "none";
-    });
-  }
+    menu.appendChild(colorEdit);
+    menu.appendChild(deleteNoteBtn);
+
+    note.appendChild(menu);
+  });
+}
