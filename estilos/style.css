@@ -67,11 +67,6 @@
   align-items: center;
 }
 
-.note.rectangle { 
-  width: 150px; 
-  height: 80px; 
-}
-
 .note-options {
   background-color: #fff;
   height: 20px;
@@ -89,10 +84,6 @@
   display: none;
   z-index: 20px;
 }
-
-.note.rectangle .note-options { 
- right: 10px;
-} 
 
 .note.circle .note-options {
   top: 15px;
