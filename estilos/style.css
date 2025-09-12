@@ -58,11 +58,16 @@
 }
 
 .note.square { border-radius: 4px; }
+
 .note.circle { 
   border-radius: 50%;
   padding: 35px; 
 }
-.note.rectangle { width: 150px; height: 80px; }
+
+.note.rectangle { 
+  width: 150px; 
+  height: 80px; 
+}
 
 .note-options {
   background-color: #fff;
@@ -71,17 +76,34 @@
   justify-content: center;
   align-items: center;
   position: absolute;
-  bottom: 80px;
-  left: 80px;
+  top: 8px;    
+  right: 5px; 
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
   border: 1px solid #ccc;
   border-radius: 4px;
   transition: background 0.2s;
   cursor: pointer;
+  display: none;
+  z-index: 20px;
+}
+
+.note.rectangle .note-options { 
+ right: 10px;
+} 
+
+.note.circle .note-options {
+  top: 15px;
+  right: 20px;
 }
 
 .note-options:hover {
   background-color: #e0e0e0;
+}
+
+.note-content {
+  width: 100%;
+  height: 100%;
+  outline: none; 
 }
 
 .color-list {
