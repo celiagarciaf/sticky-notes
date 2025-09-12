@@ -30,6 +30,10 @@ swatches.forEach(swatch => {
 function createNote(type) {
   let note = document.createElement('div');
   note.classList.add('note', type);
+  let noteOptions = document.createElement('div');
+  noteOptions.classList.add('note-options');
+  noteOptions.innerHTML = '···';
+  note.appendChild(noteOptions);
   note.contentEditable = true;
   note.style.top = Math.floor(Math.random() * 300 + 50) + 'px';
   note.style.left = Math.floor(Math.random() * 300 + 50) + 'px';
