@@ -20,13 +20,12 @@ btnColors.addEventListener('click', () => {
   colorList.style.display = colorList.style.display === "none" ? "flex" : "none";
 
   swatches.forEach(swatch => {
-    swatch.onclick = () => {
+    swatch.onclick = null; 
+    swatch.addEventListener('click', () => {
       let color = swatch.style.backgroundColor;
-      document.querySelectorAll('.note').forEach(note => {
-        note.style.backgroundColor = color;
-      });
+      workspace.style.backgroundColor = color; 
       colorList.style.display = "none";
-    };
+    }, { once: true });
   });
 });
 
@@ -67,53 +66,53 @@ function createNote(type) {
     let existingMenu = note.querySelector('.note-menu');
     if (existingMenu) {
       existingMenu.remove();
-      return;
-    }
+    } else {
+      let menu = document.createElement('div');
+      menu.classList.add('note-menu');
+      menu.style.position = 'absolute';
+      menu.style.top = '30px';
+      menu.style.right = '0';
+      menu.style.background = '#fff';
+      menu.style.border = '1px solid #ccc';
+      menu.style.borderRadius = '4px';
+      menu.style.boxShadow = '0 2px 6px rgba(0,0,0,0.2)';
+      menu.style.display = 'flex';
+      menu.style.gap = '5px';
+      menu.style.padding = '5px';
+      menu.style.zIndex = '50';
 
-    let menu = document.createElement('div');
-    menu.classList.add('note-menu');
-    menu.style.position = 'absolute';
-    menu.style.top = '30px';
-    menu.style.right = '0';
-    menu.style.background = '#fff';
-    menu.style.border = '1px solid #ccc';
-    menu.style.borderRadius = '4px';
-    menu.style.boxShadow = '0 2px 6px rgba(0,0,0,0.2)';
-    menu.style.display = 'flex';
-    menu.style.gap = '5px';
-    menu.style.padding = '5px';
-    menu.style.zIndex = '50';
+      let colorEdit = document.createElement('div');
+      colorEdit.classList.add('color-edit');
+      colorEdit.textContent = "🎨";
+      colorEdit.style.cursor = 'pointer';
+      colorEdit.addEventListener('click', (e) => {
+        e.stopPropagation(); 
+        colorList.style.display = colorList.style.display === "none" ? "flex" : "none";
 
-    let colorEdit = document.createElement('div');
-    colorEdit.classList.add('color-edit');
-    colorEdit.textContent = "🎨";
-    colorEdit.style.cursor = 'pointer';
-    colorEdit.addEventListener('click', (e) => {
-      e.stopPropagation(); 
-      colorList.style.display = "flex";
-
-      swatches.forEach(swatch => {
-        swatch.onclick = () => {
-          let color = swatch.style.backgroundColor;
-          note.style.backgroundColor = color;
-          colorList.style.display = "none";    
-          let closingMenu = note.querySelector('.note-menu');
-          if (closingMenu) closingMenu.remove();
-        };
+        swatches.forEach(swatch => {
+          swatch.onclick = null;
+          swatch.addEventListener('click', () => {
+            let color = swatch.style.backgroundColor;
+            note.style.backgroundColor = color; 
+            colorList.style.display = "none";    
+            let closingMenu = note.querySelector('.note-menu');
+            if (closingMenu) closingMenu.remove(); 
+          }, { once: true });
+        });
       });
-    });
 
-    let deleteNoteBtn = document.createElement('div');
-    deleteNoteBtn.classList.add('delete-note');
-    deleteNoteBtn.textContent = "🗑️";
-    deleteNoteBtn.style.cursor = 'pointer';
-    deleteNoteBtn.addEventListener('click', () => {
-      note.remove();
-    });
+      let deleteNoteBtn = document.createElement('div');
+      deleteNoteBtn.classList.add('delete-note');
+      deleteNoteBtn.textContent = "🗑️";
+      deleteNoteBtn.style.cursor = 'pointer';
+      deleteNoteBtn.addEventListener('click', () => {
+        note.remove();
+      });
 
-    menu.appendChild(colorEdit);
-    menu.appendChild(deleteNoteBtn);
-    note.appendChild(menu);
+      menu.appendChild(colorEdit);
+      menu.appendChild(deleteNoteBtn);
+      note.appendChild(menu);
+    }
   });
 }
 
@@ -127,31 +126,31 @@ interact('.note').draggable({
   ],
   listeners: {
     move (event) {
-      let target = event.target;
-      let x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx;
-      let y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy;
-      target.style.transform = `translate(${x}px, ${y}px)`;
-      target.setAttribute('data-x', x);
-      target.setAttribute('data-y', y);
+      let target = event.target
+      let x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx
+      let y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy
+      target.style.transform = `translate(${x}px, ${y}px)`
+      target.setAttribute('data-x', x)
+      target.setAttribute('data-y', y)
     }
   }
 }).resizable({
   edges: { left: true, right: true, bottom: true, top: true },
   listeners: {
     move (event) {
-      let target = event.target;
-      let x = (parseFloat(target.getAttribute('data-x')) || 0);
-      let y = (parseFloat(target.getAttribute('data-y')) || 0);
+      let target = event.target
+      let x = (parseFloat(target.getAttribute('data-x')) || 0)
+      let y = (parseFloat(target.getAttribute('data-y')) || 0)
 
-      target.style.width  = event.rect.width + 'px';
-      target.style.height = event.rect.height + 'px';
+      target.style.width  = event.rect.width + 'px'
+      target.style.height = event.rect.height + 'px'
 
-      x += event.deltaRect.left;
-      y += event.deltaRect.top;
+      x += event.deltaRect.left
+      y += event.deltaRect.top
 
-      target.style.transform = `translate(${x}px, ${y}px)`;
-      target.setAttribute('data-x', x);
-      target.setAttribute('data-y', y);
+      target.style.transform = `translate(${x}px, ${y}px)`
+      target.setAttribute('data-x', x)
+      target.setAttribute('data-y', y)
     }
   }
-});
+})
