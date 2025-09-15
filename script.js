@@ -157,3 +157,16 @@ interact('.note').draggable({
     }
   }
 })
+
+document.querySelector('.pdf').addEventListener('click', () => {
+  let pdf = new jspdf.jsPDF();
+  let y = 20;
+
+  document.querySelectorAll('.note').forEach((note, i) => {
+    let text = note.querySelector('.note-content').innerText;
+    pdf.text(`Nota ${i+1}: ${text}`, 10, y);
+    y += 20;
+  });
+
+  pdf.save("mis-notas-texto.pdf");
+});
