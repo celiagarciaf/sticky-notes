@@ -82,27 +82,12 @@ function createNote(type) {
       menu.style.display = 'flex';
       menu.style.gap = '5px';
       menu.style.padding = '5px';
-      menu.style.zIndex = '50';
+      menu.style.zIndex = '100';
 
       let colorEdit = document.createElement('div');
       colorEdit.classList.add('color-edit');
       colorEdit.textContent = "🎨";
       colorEdit.style.cursor = 'pointer';
-      colorEdit.addEventListener('click', (e) => {
-        e.stopPropagation(); 
-        colorList.style.display = colorList.style.display === "none" ? "flex" : "none";
-
-        swatches.forEach(swatch => {
-          swatch.onclick = null;
-          swatch.addEventListener('click', () => {
-            let color = swatch.style.backgroundColor;
-            note.style.backgroundColor = color; 
-            colorList.style.display = "none";    
-            let closingMenu = note.querySelector('.note-menu');
-            if (closingMenu) closingMenu.remove(); 
-          }, { once: true });
-        });
-      });
 
       let deleteNoteBtn = document.createElement('div');
       deleteNoteBtn.classList.add('delete-note');
@@ -111,6 +96,57 @@ function createNote(type) {
       deleteNoteBtn.addEventListener('click', () => {
         note.remove();
       });
+
+      colorEdit.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+      let existingPalette = document.querySelector('.color-palette');
+      if (existingPalette) existingPalette.remove();
+
+      let palette = document.createElement('div');
+      palette.classList.add('color-palette');
+      palette.style.position = "fixed";
+      palette.style.top = (e.clientY + 5) + "px";
+      palette.style.left = (e.clientX + 5) + "px";
+      palette.style.background = "#fff";
+      palette.style.border = "1px solid #ccc";
+      palette.style.borderRadius = "6px";
+      palette.style.boxShadow = "0 2px 6px rgba(0,0,0,0.3)";
+      palette.style.display = "flex";
+      palette.style.gap = "5px";
+      palette.style.padding = "8px";
+      palette.style.zIndex = "200";
+      palette.style.boxShadow = '0 2px 6px rgba(0,0,0,0.2)';
+
+
+      let colors = ["red", "blue", "green", "orange", "purple"];
+      colors.forEach(color => {
+        let swatch = document.createElement('div');
+        swatch.style.width = "22px";
+        swatch.style.height = "22px";
+        swatch.style.borderRadius = "8px";
+        swatch.style.cursor = "pointer";
+        swatch.style.backgroundColor = color;
+
+        swatch.addEventListener('click', () => {
+          note.style.backgroundColor = color;  
+          palette.remove();
+          menu.remove();
+        });
+
+        palette.appendChild(swatch);
+      });
+
+        document.body.appendChild(palette);
+
+      let closePalette = (ev) => {
+        if (!palette.contains(ev.target)) {
+          palette.remove();
+          document.removeEventListener("click", closePalette);
+        }
+      };
+      setTimeout(() => document.addEventListener("click", closePalette), 0);
+    });
 
       menu.appendChild(colorEdit);
       menu.appendChild(deleteNoteBtn);
