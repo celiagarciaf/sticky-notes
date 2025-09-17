@@ -57,16 +57,6 @@
   box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
-.note.square { border-radius: 4px; }
-
-.note.circle { 
-  border-radius: 50%;
-  padding: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
 .note-options {
   background-color: #fff;
   height: 20px;
@@ -82,12 +72,7 @@
   transition: background 0.2s;
   cursor: pointer;
   display: none;
-  z-index: 20px;
-}
-
-.note.circle .note-options {
-  top: 15px;
-  right: 20px;
+  z-index: 20;
 }
 
 .note-options:hover {

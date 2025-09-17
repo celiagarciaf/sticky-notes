@@ -1,4 +1,4 @@
-let shapes = document.querySelectorAll('.tool-bar > div[data-note]');
+let addNote = document.getElementById('add-note');
 let workspace = document.querySelector('.workspace'); 
 let colorList = document.querySelector('.color-list');
 let btnColors = document.getElementById('btn-colors');
@@ -7,14 +7,9 @@ let clear = document.querySelector('.clear');
 
 colorList.style.display = "none";
 
-shapes.forEach(btn => {
-  btn.addEventListener('click', () => {
-    let type = btn.dataset.note;
-    if(type) {
-      createNote(type);
-    }
+addNote.addEventListener('click', () => {
+    createNote(); 
   });
-});
 
 btnColors.addEventListener('click', () => {
   colorList.style.display = colorList.style.display === "none" ? "flex" : "none";
@@ -36,9 +31,9 @@ clear.addEventListener('click', () => {
   }
 });
 
-function createNote(type) {
+function createNote() {
   let note = document.createElement('div');
-  note.classList.add('note', type);
+  note.classList.add('note');
 
   let noteOptions = document.createElement('div');
   noteOptions.classList.add('note-options');
@@ -116,8 +111,6 @@ function createNote(type) {
       palette.style.gap = "5px";
       palette.style.padding = "8px";
       palette.style.zIndex = "200";
-      palette.style.boxShadow = '0 2px 6px rgba(0,0,0,0.2)';
-
 
       let colors = ["red", "blue", "green", "orange", "purple"];
       colors.forEach(color => {
@@ -200,8 +193,10 @@ document.querySelector('.pdf').addEventListener('click', () => {
 
   document.querySelectorAll('.note').forEach((note, i) => {
     let text = note.querySelector('.note-content').innerText;
-    pdf.text(`Nota ${i+1}: ${text}`, 10, y);
-    y += 20;
+    if(text) {
+      pdf.text(`Nota ${i+1}: ${text}`, 10, y);
+      y += 20;
+    }
   });
 
   pdf.save("mis-notas-texto.pdf");
