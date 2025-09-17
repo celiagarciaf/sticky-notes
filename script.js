@@ -112,13 +112,15 @@ function createNote() {
       palette.style.padding = "8px";
       palette.style.zIndex = "200";
 
-      let colors = ["red", "blue", "green", "orange", "purple"];
+      let colors = ["#ffb7b7ff", "#abe7ffff", "#b6ffa3ff", "#fff", "#fff6a1"];
       colors.forEach(color => {
         let swatch = document.createElement('div');
         swatch.style.width = "22px";
         swatch.style.height = "22px";
         swatch.style.borderRadius = "8px";
         swatch.style.cursor = "pointer";
+        swatch.style.border = "1px solid #ccc";
+
         swatch.style.backgroundColor = color;
 
         swatch.addEventListener('click', () => {
@@ -194,8 +196,8 @@ document.querySelector('.pdf').addEventListener('click', () => {
   document.querySelectorAll('.note').forEach((note, i) => {
     let text = note.querySelector('.note-content').innerText;
     if(text) {
-      pdf.text(`Nota ${i+1}: ${text}`, 10, y);
-      y += 20;
+    pdf.text(`Nota ${i+1}: ${text}`, 10, y);
+    y += 20;
     }
   });
 
